@@ -31,5 +31,10 @@ class Vehiculo extends Model
         return $this->belongsToMany(Servicio::class)
                     ->withTimestamps();
     }
+
+    public function contratos()
+    {
+    return $this->hasMany(Contrato::class);
+    }
 }
 

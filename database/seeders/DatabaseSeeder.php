@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Categoria;
 use App\Models\Servicio;
 use App\Models\Vehiculo;
+use App\Models\Contrato;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -18,7 +19,6 @@ class DatabaseSeeder extends Seeder
             ['email' => 'Guadalupe@itsch.edu.mx'],
             [
                 'name' => 'Guadalupe Ruiz',
-               
             ]
         );
 
@@ -43,6 +43,21 @@ class DatabaseSeeder extends Seeder
                     ->toArray()
             );
         }
+
+        // NUEVO: Crear 5 contratos mensuales
+        Contrato::factory(5)
+            ->state(fn () => [
+                'vehiculo_id' => $vehiculos->random()->id,
+                'tipo_renta' => 'Mensual',
+            ])
+            ->create();
+
+        // NUEVO: Crear 5 contratos por trabajo
+        Contrato::factory(5)
+            ->state(fn () => [
+                'vehiculo_id' => $vehiculos->random()->id,
+                'tipo_renta' => 'Por trabajo',
+            ])
+            ->create();
     }
 }
-
