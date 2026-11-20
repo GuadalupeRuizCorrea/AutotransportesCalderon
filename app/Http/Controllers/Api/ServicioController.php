@@ -8,45 +8,71 @@ use App\Http\Requests\StoreServicioRequest;
 use App\Http\Requests\UpdateServicioRequest;
 use App\Http\Resources\ServicioResource;
 use App\Http\Resources\ServicioCollection;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Symfony\Component\HttpFoundation\Response;
 
 class ServicioController extends Controller
 {
+    use AuthorizesRequests;
+
+    // Consultar todos los servicios
     public function index()
     {
+        $this->authorize('Ver servicios', Servicio::class);
+
         $servicios = Servicio::with('vehiculos')->get();
 
         return new ServicioCollection($servicios);
     }
 
-    public function store(StoreServicioRequest $request)
-    {
-        $servicio = Servicio::create($request->validated());
-
-        return (new ServicioResource($servicio))
-            ->response()
-            ->setStatusCode(201);
-    }
-
+    // Consultar un servicio
     public function show(Servicio $servicio)
     {
+        $this->authorize('Ver servicios', Servicio::class);
+
         $servicio->load('vehiculos');
 
         return new ServicioResource($servicio);
     }
 
+    // Crear servicio
+    public function store(StoreServicioRequest $request)
+    {
+        $this->authorize('Crear servicios', Servicio::class);
+
+        $servicio = Servicio::create(
+            $request->validated()
+        );
+
+        return (new ServicioResource($servicio))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
+    }
+
+    // Actualizar servicio
     public function update(
         UpdateServicioRequest $request,
         Servicio $servicio
     ) {
+        $this->authorize('Editar servicios', Servicio::class);
+
         $servicio->update($request->validated());
 
-        return new ServicioResource($servicio);
+        return (new ServicioResource($servicio))
+            ->response()
+            ->setStatusCode(Response::HTTP_OK);
     }
 
+    // Eliminar servicio
     public function destroy(Servicio $servicio)
     {
+        $this->authorize('Eliminar servicios', Servicio::class);
+
         $servicio->delete();
 
-        return response()->noContent();
+        return response()->json(
+            null,
+            Response::HTTP_NO_CONTENT
+        );
     }
 }

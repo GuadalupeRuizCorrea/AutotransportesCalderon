@@ -8,12 +8,18 @@ use App\Http\Requests\StoreContratoRequest;
 use App\Http\Requests\UpdateContratoRequest;
 use App\Http\Resources\ContratoResource;
 use App\Http\Resources\ContratoCollection;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Symfony\Component\HttpFoundation\Response;
 
 class ContratoController extends Controller
 {
-    // Mostrar todos los contratos
+    use AuthorizesRequests;
+
+    // Consultar todos los contratos
     public function index()
     {
+        $this->authorize('Ver contratos', Contrato::class);
+
         $contratos = Contrato::with([
             'vehiculo',
             'usuario'
@@ -22,50 +28,73 @@ class ContratoController extends Controller
         return new ContratoCollection($contratos);
     }
 
-    // Crear un contrato
-    public function store(StoreContratoRequest $request)
-    {
-        $contrato = new Contrato($request->validated());
-
-        // Se asigna automáticamente si hay usuario autenticado
-        $contrato->usuario_id = $request->user()?->id;
-
-        $contrato->save();
-
-        $contrato->load(['vehiculo', 'usuario']);
-
-        return (new ContratoResource($contrato))
-            ->response()
-            ->setStatusCode(201);
-    }
-
-    // Mostrar un contrato específico
+    // Consultar un contrato
     public function show(Contrato $contrato)
     {
-        $contrato->load(['vehiculo', 'usuario']);
+        $this->authorize('Ver contratos', Contrato::class);
+
+        $contrato->load([
+            'vehiculo',
+            'usuario'
+        ]);
 
         return new ContratoResource($contrato);
     }
 
-    // Actualizar un contrato
+    // Crear contrato
+    public function store(StoreContratoRequest $request)
+    {
+        $this->authorize('Crear contratos', Contrato::class);
+
+        $contrato = new Contrato(
+            $request->validated()
+        );
+
+        // Asignar el usuario que registra el contrato
+        $contrato->usuario_id = $request->user()->id;
+
+        $contrato->save();
+
+        $contrato->load([
+            'vehiculo',
+            'usuario'
+        ]);
+
+        return (new ContratoResource($contrato))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
+    }
+
+    // Actualizar contrato
     public function update(
         UpdateContratoRequest $request,
         Contrato $contrato
     ) {
-        $contrato->update($request->validated());
+        $this->authorize('Editar contratos', Contrato::class);
 
-        $contrato->load(['vehiculo', 'usuario']);
+        $contrato->update(
+            $request->validated()
+        );
 
-        return new ContratoResource($contrato);
+        $contrato->load([
+            'vehiculo',
+            'usuario'
+        ]);
+
+        return (new ContratoResource($contrato))
+            ->response()
+            ->setStatusCode(Response::HTTP_OK);
     }
 
-    // Eliminar un contrato
+    // Eliminar contrato
     public function destroy(Contrato $contrato)
     {
+        $this->authorize('Eliminar contratos', Contrato::class);
+
         $contrato->delete();
 
         return response()->json([
             'mensaje' => 'Contrato eliminado correctamente.'
-        ], 200);
+        ], Response::HTTP_OK);
     }
 }
