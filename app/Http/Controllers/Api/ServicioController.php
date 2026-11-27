@@ -3,29 +3,52 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Servicio;
-use App\Http\Requests\StoreServicioRequest;
-use App\Http\Requests\UpdateServicioRequest;
 use App\Http\Resources\ServicioResource;
-use App\Http\Resources\ServicioCollection;
+use App\Models\Servicio;
+
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 use Symfony\Component\HttpFoundation\Response;
 
 class ServicioController extends Controller
 {
     use AuthorizesRequests;
 
-    // Consultar todos los servicios
+
+    // CONSULTAR TODOS LOS SERVICIOS
     public function index()
     {
         $this->authorize('Ver servicios', Servicio::class);
 
         $servicios = Servicio::with('vehiculos')->get();
 
-        return new ServicioCollection($servicios);
+        return ServicioResource::collection($servicios);
     }
 
-    // Consultar un servicio
+
+    // CREAR SERVICIO
+    public function store(Request $request)
+    {
+        $this->authorize('Crear servicios', Servicio::class);
+
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
+        ]);
+
+        $servicio = Servicio::create($datos);
+
+        $servicio->load('vehiculos');
+
+        return (new ServicioResource($servicio))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
+    }
+
+
+    // CONSULTAR UN SERVICIO
     public function show(Servicio $servicio)
     {
         $this->authorize('Ver servicios', Servicio::class);
@@ -35,44 +58,45 @@ class ServicioController extends Controller
         return new ServicioResource($servicio);
     }
 
-    // Crear servicio
-    public function store(StoreServicioRequest $request)
+
+    // ACTUALIZAR SERVICIO
+    public function update(Request $request, Servicio $servicio)
     {
-        $this->authorize('Crear servicios', Servicio::class);
-
-        $servicio = Servicio::create(
-            $request->validated()
-        );
-
-        return (new ServicioResource($servicio))
-            ->response()
-            ->setStatusCode(Response::HTTP_CREATED);
-    }
-
-    // Actualizar servicio
-    public function update(
-        UpdateServicioRequest $request,
-        Servicio $servicio
-    ) {
+        // Permiso de Spatie
         $this->authorize('Editar servicios', Servicio::class);
 
-        $servicio->update($request->validated());
+        // Verificar ServicioPolicy
+        $this->authorize('update', $servicio);
+
+        $datos = $request->validate([
+            'nombre' => 'sometimes|required|string|max:255',
+            'descripcion' => 'sometimes|nullable|string',
+        ]);
+
+        $servicio->update($datos);
+
+        $servicio->load('vehiculos');
 
         return (new ServicioResource($servicio))
             ->response()
             ->setStatusCode(Response::HTTP_OK);
     }
 
-    // Eliminar servicio
+
+    // ELIMINAR SERVICIO
     public function destroy(Servicio $servicio)
     {
+        // Permiso de Spatie
         $this->authorize('Eliminar servicios', Servicio::class);
 
-        $servicio->delete();
+        // Verificar ServicioPolicy
+        $this->authorize('delete', $servicio);
 
-        return response()->json(
-            null,
-            Response::HTTP_NO_CONTENT
-        );
+        DB::transaction(function () use ($servicio) {
+            $servicio->vehiculos()->detach();
+            $servicio->delete();
+        });
+
+        return response()->noContent();
     }
 }

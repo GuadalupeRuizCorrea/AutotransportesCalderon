@@ -3,29 +3,51 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Categoria;
-use App\Http\Requests\StoreCategoriaRequest;
-use App\Http\Requests\UpdateCategoriaRequest;
 use App\Http\Resources\CategoriaResource;
-use App\Http\Resources\CategoriaCollection;
+use App\Models\Categoria;
+
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
+
 use Symfony\Component\HttpFoundation\Response;
 
 class CategoriaController extends Controller
 {
     use AuthorizesRequests;
 
-    // Consultar todas las categorias
+
+    // CONSULTAR TODAS LAS CATEGORIAS
     public function index()
     {
         $this->authorize('Ver categorias', Categoria::class);
 
         $categorias = Categoria::with('vehiculos')->get();
 
-        return new CategoriaCollection($categorias);
+        return CategoriaResource::collection($categorias);
     }
 
-    // Consultar una categoria
+
+    // CREAR CATEGORIA
+    public function store(Request $request)
+    {
+        $this->authorize('Crear categorias', Categoria::class);
+
+        $datos = $request->validate([
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
+        ]);
+
+        $categoria = Categoria::create($datos);
+
+        $categoria->load('vehiculos');
+
+        return (new CategoriaResource($categoria))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
+    }
+
+
+    // CONSULTAR UNA CATEGORIA
     public function show(Categoria $categoria)
     {
         $this->authorize('Ver categorias', Categoria::class);
@@ -35,50 +57,49 @@ class CategoriaController extends Controller
         return new CategoriaResource($categoria);
     }
 
-    // Crear categoria
-    public function store(StoreCategoriaRequest $request)
+
+    // ACTUALIZAR CATEGORIA
+    public function update(Request $request, Categoria $categoria)
     {
-        $this->authorize('Crear categorias', Categoria::class);
-
-        $categoria = Categoria::create(
-            $request->validated()
-        );
-
-        return (new CategoriaResource($categoria))
-            ->response()
-            ->setStatusCode(Response::HTTP_CREATED);
-    }
-
-    // Actualizar categoria
-    public function update(
-        UpdateCategoriaRequest $request,
-        Categoria $categoria
-    ) {
+        // Permiso de Spatie
         $this->authorize('Editar categorias', Categoria::class);
 
-        $categoria->update($request->validated());
+        // Verificar CategoriaPolicy
+        $this->authorize('update', $categoria);
+
+        $datos = $request->validate([
+            'nombre' => 'sometimes|required|string|max:255',
+            'descripcion' => 'sometimes|nullable|string',
+        ]);
+
+        $categoria->update($datos);
+
+        $categoria->load('vehiculos');
 
         return (new CategoriaResource($categoria))
             ->response()
             ->setStatusCode(Response::HTTP_OK);
     }
 
-    // Eliminar categoria
+
+    // ELIMINAR CATEGORIA
     public function destroy(Categoria $categoria)
     {
+        // Permiso de Spatie
         $this->authorize('Eliminar categorias', Categoria::class);
 
+        // Verificar CategoriaPolicy
+        $this->authorize('delete', $categoria);
+
+        // Evitar eliminar categorias con vehiculos
         if ($categoria->vehiculos()->exists()) {
             return response()->json([
-                'mensaje' => 'No se puede eliminar la categoria porque tiene vehiculos relacionados.'
+                'message' => 'No se puede eliminar la categoria porque tiene vehiculos asociados.',
             ], Response::HTTP_CONFLICT);
         }
 
         $categoria->delete();
 
-        return response()->json(
-            null,
-            Response::HTTP_NO_CONTENT
-        );
+        return response()->noContent();
     }
 }
