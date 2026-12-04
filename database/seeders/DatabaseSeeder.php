@@ -64,12 +64,11 @@ class DatabaseSeeder extends Seeder
 
         // Recuperar los usuarios adicionales
         $correosPrincipales = [
-            'Guadalupe@itsch.edu.mx',
+            'admin@autotransportes.test',
             'gerente@autotransportes.test',
             'empleado@autotransportes.test',
             'cliente@autotransportes.test',
         ];
-
         $otrosUsuarios = User::whereNotIn(
             'email',
             $correosPrincipales
