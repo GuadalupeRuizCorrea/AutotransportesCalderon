@@ -20,8 +20,8 @@ use OpenApi\Attributes as OA;
 )]
 
 #[OA\Server(
-    url: "http://localhost:8000",
-    description: "Servidor de desarrollo local"
+    url: "/",
+    description: "Servidor actual"
 )]
 
 abstract class Controller
