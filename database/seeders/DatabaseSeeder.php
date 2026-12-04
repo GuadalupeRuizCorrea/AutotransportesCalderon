@@ -24,10 +24,10 @@ class DatabaseSeeder extends Seeder
 
         // ADMINISTRADOR
         User::firstOrCreate(
-            ['email' => 'Guadalupe@itsch.edu.mx'],
+            ['email' => 'admin@autotransportes.test'],
             fn () => User::factory()->make([
                 'name' => 'Guadalupe Ruiz',
-                'email' => 'Guadalupe@itsch.edu.mx',
+                'email' => 'admin@autotransportes.test',
             ])->getAttributes()
         )->assignRole('Administrador');
 

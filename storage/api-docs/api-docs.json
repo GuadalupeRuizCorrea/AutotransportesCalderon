@@ -1,0 +1,1465 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Autotransportes Calderón API",
+        "description": "Documentación de la API de Autotransportes Calderón",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Servidor de desarrollo local"
+        }
+    ],
+    "paths": {
+        "/api/categorias": {
+            "get": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Obtener todas las categorias",
+                "operationId": "684188b8d25abcad5e1c8a786226c02b",
+                "responses": {
+                    "200": {
+                        "description": "Lista de categorias"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Crear una categoria",
+                "operationId": "240f085d72cd493a2f869e93edc2c132",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobuses"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Vehiculos para transporte de pasajeros"
+                                    }
+                                },
+                                "required": [
+                                    "nombre"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Categoria creada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/categorias/{categoria}": {
+            "get": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Obtener una categoria",
+                "operationId": "6cf1b8876b76a2723e3f0eb2fc16d33d",
+                "parameters": [
+                    {
+                        "name": "categoria",
+                        "in": "path",
+                        "description": "ID de la categoria",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Categoria encontrada"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Categoria no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Actualizar una categoria",
+                "operationId": "98bd716d45e6bc89f3e5c7ef9d1a3683",
+                "parameters": [
+                    {
+                        "name": "categoria",
+                        "in": "path",
+                        "description": "ID de la categoria",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobuses ejecutivos"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Transporte ejecutivo de pasajeros"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Categoria actualizada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Categoria no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Actualizar parcialmente una categoria",
+                "operationId": "a11ce4da2be885c63c6da88bbf46d97e",
+                "parameters": [
+                    {
+                        "name": "categoria",
+                        "in": "path",
+                        "description": "ID de la categoria",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobuses ejecutivos"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Descripcion actualizada"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Categoria actualizada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Categoria no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Categorias"
+                ],
+                "summary": "Eliminar una categoria",
+                "operationId": "f0727d51c867551dadd84422b3aaec77",
+                "parameters": [
+                    {
+                        "name": "categoria",
+                        "in": "path",
+                        "description": "ID de la categoria",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Categoria eliminada correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Categoria no encontrada"
+                    },
+                    "409": {
+                        "description": "La categoria tiene vehiculos asociados"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/contratos": {
+            "get": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Obtener todos los contratos",
+                "operationId": "8e011e5d877bd40ac919768f8b709c21",
+                "responses": {
+                    "200": {
+                        "description": "Lista de contratos"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Crear un contrato",
+                "operationId": "b2d6c2850d7b3d8b45b591053c3eb322",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre_empresa": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Empresa Calderon"
+                                    },
+                                    "tipo_renta": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Mensual",
+                                            "Por trabajo"
+                                        ],
+                                        "example": "Mensual"
+                                    },
+                                    "vehiculo_id": {
+                                        "type": "integer",
+                                        "description": "ID de un vehiculo existente",
+                                        "example": 1
+                                    },
+                                    "fecha_inicio": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2027-01-10"
+                                    },
+                                    "fecha_fin": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "description": "Igual o posterior a la fecha inicial",
+                                        "example": "2027-02-10"
+                                    },
+                                    "monto": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 25000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Pendiente",
+                                            "Activa",
+                                            "Finalizada",
+                                            "Cancelada"
+                                        ],
+                                        "example": "Pendiente"
+                                    }
+                                },
+                                "required": [
+                                    "nombre_empresa",
+                                    "tipo_renta",
+                                    "vehiculo_id",
+                                    "fecha_inicio",
+                                    "fecha_fin",
+                                    "monto",
+                                    "estado"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Contrato creado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/contratos/{contrato}": {
+            "get": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Obtener un contrato",
+                "operationId": "8f239cd7ae2ef70afc6d0cb887ad1191",
+                "parameters": [
+                    {
+                        "name": "contrato",
+                        "in": "path",
+                        "description": "ID del contrato",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contrato encontrado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Contrato no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Actualizar un contrato",
+                "operationId": "cc3903c929b8cd1cf47a42382be248ee",
+                "parameters": [
+                    {
+                        "name": "contrato",
+                        "in": "path",
+                        "description": "ID del contrato",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre_empresa": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Empresa Calderon Actualizada"
+                                    },
+                                    "tipo_renta": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Mensual",
+                                            "Por trabajo"
+                                        ],
+                                        "example": "Mensual"
+                                    },
+                                    "vehiculo_id": {
+                                        "type": "integer",
+                                        "description": "ID de un vehiculo existente",
+                                        "example": 1
+                                    },
+                                    "fecha_inicio": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2027-01-10"
+                                    },
+                                    "fecha_fin": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "description": "Igual o posterior a la fecha inicial",
+                                        "example": "2027-02-10"
+                                    },
+                                    "monto": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 30000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Pendiente",
+                                            "Activa",
+                                            "Finalizada",
+                                            "Cancelada"
+                                        ],
+                                        "example": "Activa"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Contrato actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado o contrato ajeno"
+                    },
+                    "404": {
+                        "description": "Contrato no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Actualizar parcialmente un contrato",
+                "operationId": "1b78f5bf3b1116c22f984be77e11126e",
+                "parameters": [
+                    {
+                        "name": "contrato",
+                        "in": "path",
+                        "description": "ID del contrato",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre_empresa": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Empresa Calderon"
+                                    },
+                                    "tipo_renta": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Mensual",
+                                            "Por trabajo"
+                                        ],
+                                        "example": "Mensual"
+                                    },
+                                    "vehiculo_id": {
+                                        "type": "integer",
+                                        "description": "ID de un vehiculo existente",
+                                        "example": 1
+                                    },
+                                    "fecha_inicio": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2027-01-10"
+                                    },
+                                    "fecha_fin": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "description": "Igual o posterior a la fecha inicial",
+                                        "example": "2027-02-10"
+                                    },
+                                    "monto": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 35000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Pendiente",
+                                            "Activa",
+                                            "Finalizada",
+                                            "Cancelada"
+                                        ],
+                                        "example": "Activa"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Contrato actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado o contrato ajeno"
+                    },
+                    "404": {
+                        "description": "Contrato no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Contratos"
+                ],
+                "summary": "Eliminar un contrato",
+                "operationId": "dfc041a023bd9e85a43c122c4ef7f88c",
+                "parameters": [
+                    {
+                        "name": "contrato",
+                        "in": "path",
+                        "description": "ID del contrato",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Contrato eliminado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado o contrato ajeno"
+                    },
+                    "404": {
+                        "description": "Contrato no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Iniciar sesión",
+                "operationId": "7fe7085e1df995c6c2ee884a80eb30d6",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Inicio de sesión exitoso"
+                    },
+                    "401": {
+                        "description": "Credenciales inválidas"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/servicios": {
+            "get": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Obtener todos los servicios",
+                "operationId": "3a1c1c392788bd4c8d03626d48d28645",
+                "responses": {
+                    "200": {
+                        "description": "Lista de servicios"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Crear un servicio",
+                "operationId": "cd978e7e6c3a84104d6e47bc1775f0f6",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Transporte empresarial"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Traslado de personal de empresas"
+                                    }
+                                },
+                                "required": [
+                                    "nombre"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Servicio creado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/servicios/{servicio}": {
+            "get": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Obtener un servicio",
+                "operationId": "c51e853ab8812f7653408039aa4b001e",
+                "parameters": [
+                    {
+                        "name": "servicio",
+                        "in": "path",
+                        "description": "ID del servicio",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Servicio encontrado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Actualizar un servicio",
+                "operationId": "89cc3c1dc805a335bf2b5947e2fe1d3c",
+                "parameters": [
+                    {
+                        "name": "servicio",
+                        "in": "path",
+                        "description": "ID del servicio",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Transporte ejecutivo"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Traslado ejecutivo de personal"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Servicio actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Actualizar parcialmente un servicio",
+                "operationId": "12868a768e7fb355b29946289524c2c3",
+                "parameters": [
+                    {
+                        "name": "servicio",
+                        "in": "path",
+                        "description": "ID del servicio",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Transporte empresarial"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Descripcion actualizada"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Servicio actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Eliminar un servicio",
+                "operationId": "3da1182e9ff1a5f5663f0a14752173a0",
+                "parameters": [
+                    {
+                        "name": "servicio",
+                        "in": "path",
+                        "description": "ID del servicio",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Servicio eliminado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/vehiculos": {
+            "get": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Obtener todos los vehiculos",
+                "operationId": "b912521b0e41dec60b1fd4d98a0e06fe",
+                "responses": {
+                    "200": {
+                        "description": "Lista de vehiculos"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Crear un vehiculo",
+                "operationId": "20a2f18df869f0d5e7d5ddce18285c29",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobus Ejecutivo"
+                                    },
+                                    "marca": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Mercedes-Benz"
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Sprinter"
+                                    },
+                                    "anio": {
+                                        "type": "integer",
+                                        "minimum": 1900,
+                                        "maximum": 2100,
+                                        "example": 2025
+                                    },
+                                    "placas": {
+                                        "type": "string",
+                                        "maxLength": 50,
+                                        "example": "ABC-123"
+                                    },
+                                    "capacidad": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "example": 20
+                                    },
+                                    "precio_renta": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 15000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Disponible"
+                                    },
+                                    "categoria_id": {
+                                        "type": "integer",
+                                        "description": "ID de una categoria existente",
+                                        "example": 1
+                                    },
+                                    "servicios": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "uniqueItems": true,
+                                        "example": [
+                                            1,
+                                            2
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "marca",
+                                    "modelo",
+                                    "anio",
+                                    "placas",
+                                    "capacidad",
+                                    "precio_renta",
+                                    "estado",
+                                    "categoria_id"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Vehiculo creado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/vehiculos/{vehiculo}": {
+            "get": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Obtener un vehiculo",
+                "operationId": "f20b7e33c09c776397c28809156dbd55",
+                "parameters": [
+                    {
+                        "name": "vehiculo",
+                        "in": "path",
+                        "description": "ID del vehiculo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Vehiculo encontrado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Vehiculo no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Actualizar un vehiculo",
+                "operationId": "a4ab8a884f346ef0bc2ed23bac25598e",
+                "parameters": [
+                    {
+                        "name": "vehiculo",
+                        "in": "path",
+                        "description": "ID del vehiculo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobus Ejecutivo Actualizado"
+                                    },
+                                    "marca": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Mercedes-Benz"
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Sprinter"
+                                    },
+                                    "anio": {
+                                        "type": "integer",
+                                        "minimum": 1900,
+                                        "maximum": 2100,
+                                        "example": 2025
+                                    },
+                                    "placas": {
+                                        "type": "string",
+                                        "maxLength": 50,
+                                        "example": "ABC-123"
+                                    },
+                                    "capacidad": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "example": 25
+                                    },
+                                    "precio_renta": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 18000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Disponible"
+                                    },
+                                    "categoria_id": {
+                                        "type": "integer",
+                                        "description": "ID de una categoria existente",
+                                        "example": 1
+                                    },
+                                    "servicios": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "uniqueItems": true,
+                                        "example": [
+                                            1,
+                                            2
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Vehiculo actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Vehiculo no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Actualizar parcialmente un vehiculo",
+                "operationId": "e3b2c9287254e34cded40c3235bbd586",
+                "parameters": [
+                    {
+                        "name": "vehiculo",
+                        "in": "path",
+                        "description": "ID del vehiculo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Autobus Ejecutivo"
+                                    },
+                                    "marca": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Mercedes-Benz"
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "maxLength": 255,
+                                        "example": "Sprinter"
+                                    },
+                                    "anio": {
+                                        "type": "integer",
+                                        "minimum": 1900,
+                                        "maximum": 2100,
+                                        "example": 2025
+                                    },
+                                    "placas": {
+                                        "type": "string",
+                                        "maxLength": 50,
+                                        "example": "ABC-123"
+                                    },
+                                    "capacidad": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "example": 25
+                                    },
+                                    "precio_renta": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "example": 20000
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "example": "Disponible"
+                                    },
+                                    "categoria_id": {
+                                        "type": "integer",
+                                        "description": "ID de una categoria existente",
+                                        "example": 1
+                                    },
+                                    "servicios": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "uniqueItems": true,
+                                        "example": [
+                                            1,
+                                            2
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Vehiculo actualizado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Vehiculo no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validacion"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Vehiculos"
+                ],
+                "summary": "Eliminar un vehiculo",
+                "operationId": "2c7c0068f4565c538f5fe0bb107db201",
+                "parameters": [
+                    {
+                        "name": "vehiculo",
+                        "in": "path",
+                        "description": "ID del vehiculo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Vehiculo eliminado correctamente"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso no autorizado"
+                    },
+                    "404": {
+                        "description": "Vehiculo no encontrado"
+                    },
+                    "409": {
+                        "description": "El vehiculo tiene contratos asociados"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "User": {
+                "type": "object",
+                "properties": {
+                    "correo": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Correo electrónico del usuario",
+                        "example": "admin@autotransportes.test"
+                    },
+                    "contraseña": {
+                        "type": "string",
+                        "format": "password",
+                        "description": "Contraseña del usuario",
+                        "example": "password"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "name": "Authorization",
+                "in": "header",
+                "scheme": "bearer",
+                "bearerFormat": "token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Categorias",
+            "description": "Categorias"
+        },
+        {
+            "name": "Contratos",
+            "description": "Contratos"
+        },
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "Servicios",
+            "description": "Servicios"
+        },
+        {
+            "name": "Vehiculos",
+            "description": "Vehiculos"
+        }
+    ]
+}
