@@ -14,10 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Configuracion HTTPS para Railway
         $middleware->trustProxies(
             at: '*',
             headers: Request::HEADER_X_FORWARDED_PROTO
         );
+
+        // Evitar redireccion al login
+        $middleware->redirectGuestsTo(fn () => null);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
